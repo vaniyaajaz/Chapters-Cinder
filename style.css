@@ -1,0 +1,908 @@
+html {
+    background-color: #170903;
+}
+
+#homePage {
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr 0.7fr;
+    grid-template-columns: 1fr;
+    row-gap: 50px;
+    justify-items: center;
+    height: fit-content;
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: #391d1d;
+    border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #775d00;
+    border-radius: 0px;
+    border: 1px solid #391d1d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #775d00;
+}
+
+button:focus {
+    border: 1px solid #775d00;
+}
+
+body {
+    margin: 0;
+    height: min-content;
+    width: 100vw;
+    font-family: sans-serif;
+    padding-top: 100px;
+    padding-left: 0;
+    padding-right: 0;
+    overflow-x: clip !important;
+}
+
+.hideScrollbar {
+    overflow: hidden;
+}
+
+#top {
+    background-color: #24140C;
+    position: fixed;
+    top: 0%;
+    left: 0%;
+    width: 100vw;
+    height: 75px;
+    transition: height 0.5s ease-in-out;
+    z-index: 1000;
+    overflow-x: clip !important;
+}
+
+.openMenu {
+    height: 100% !important;
+    overflow-x: clip !important;
+}
+
+#cafeLogo {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    top: 35px;
+    left: 50%;
+    user-select: none;
+    height: 180px;
+    width: auto;
+}
+
+#menuLinesContainer {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    top: 38px;
+    left: 3%;
+}
+
+#menuLinesContainer:hover {
+    cursor: pointer;
+}
+
+#line1 {
+    height: 12px;
+    border-bottom: 2px solid #775d00;
+}
+
+#line2 {
+    transform: translate(-50%, -50%);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 0px;
+}
+
+.menuLines {
+    width: 20px;
+    background-color: transparent;
+    border-top: 2px solid #775d00;
+}
+
+#navBar {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    height: min-content;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    top: -90%;
+    left: 6%;
+    transition: top 0.5s ease-in-out;
+    pointer-events: none;
+}
+
+#navBar a {
+    color: #b18383;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+#navBar a:hover {
+    filter: brightness(0.8);
+}
+
+.navBarOpen {
+    top: 25% !important;
+    pointer-events: all !important;
+    overflow-x: clip !important;
+}
+
+a {
+    width: fit-content;
+    cursor: pointer;
+    text-decoration: none;
+    position: relative;
+    display: inline-block;
+}
+
+a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 1px;
+    background-color: #937712;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+a:hover::after {
+    transform: scaleX(1);
+}
+
+#menuCardHomePage {
+    position: relative;
+    width: 90%;
+    height: 300px;
+    background-color: #391d1d;
+    border-radius: 30px;
+}
+
+#cafeAesthetic {
+    position: absolute;
+    right: 0px;
+    height: 100%;
+    width: 40%;
+    object-fit: cover;
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+}
+
+.text p {
+    overflow-wrap: break-word;
+}
+
+#menuText {
+    width: 40%;
+    color: #b18383;
+    position: absolute;
+    top: 30%;
+    transform: translate(-50%, -50%);
+    left: 30%
+}
+
+.pageChangeButtons {
+    background-color: #24140C;
+    color: #b18383;
+    border: 0px;
+    outline: 0px;
+    position: absolute;
+    top: 65%;
+    transform: translate(-50%, -50%);
+    height: 40px;
+    width: 100px;
+    border-radius: 30px;
+}
+
+.pageChangeButtons:hover {
+    filter: brightness(0.85)
+}
+
+#drinksCardHomePage {
+    position: relative;
+    width: 90%;
+    height: 300px;
+    background-color: #391d1d;
+    border-radius: 30px;
+}
+
+#drinksAesthetic {
+    position: absolute;
+    left: 0px;
+    height: 100%;
+    width: 40%;
+    object-fit: cover;
+    border-top-left-radius: 30px;
+    border-bottom-left-radius: 30px;
+}
+
+#drinksText {
+    width: 40%;
+    color: #b18383;
+    position: absolute;
+    top: 30%;
+    transform: translate(-50%, -50%);
+    left: 70%
+}
+
+#drinksPageButton {
+    left: 70%;
+}
+
+#menuPageButton {
+    left: 30%;
+}
+
+#orderCardHomePage {
+    position: relative;
+    width: 90%;
+    height: 300px;
+    background-color: #391d1d;
+    border-radius: 30px;
+}
+
+#drinksCardHomePage {
+    position: relative;
+    width: 90%;
+    height: 300px;
+    background-color: #391d1d;
+    border-radius: 30px;
+}
+
+#orderPageButton {
+    left: 30%;
+}
+
+#orderCardHomePage {
+    position: relative;
+    width: 90%;
+    height: 300px;
+    background-color: #391d1d;
+    border-radius: 30px;
+}
+
+#orderAesthetic {
+    position: absolute;
+    right: 0px;
+    height: 100%;
+    width: 40%;
+    object-fit: cover;
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+}
+
+#orderText {
+    width: 40%;
+    color: #b18383;
+    position: absolute;
+    top: 30%;
+    transform: translate(-50%, -50%);
+    left: 30%;
+}
+
+#drinksPage {
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr 0.5fr !important;
+    grid-template-columns: 1fr !important;
+    row-gap: 50px;
+    justify-items: center;
+}
+
+#coffees {
+    margin-top: 50px;
+    position: relative;
+    height: 350px;
+    width: 100%;
+    grid-row: 1 !important;
+    display: flex;
+    flex-direction: row;
+}
+
+#hot-drinks {
+    position: relative;
+    height: 350px;
+    width: 100%;
+    right: 0%;
+    grid-row: 2;
+    display: flex;
+    flex-direction: row;
+}
+
+#cold-drinks {
+    position: relative;
+    height: 350px;
+    width: 100%;
+    left: 0%;
+    grid-row: 3 !important;
+    margin-bottom: 0px;
+    display: flex;
+    flex-direction: row;
+}
+
+#drinksPage #bottom {
+    position: relative !important;
+    grid-row: 4 !important;
+    margin-top: -200px;
+}
+
+.hovercards {
+    height: 100%;
+    width: 240px;
+    position: absolute;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+}
+
+#hovercards-coffee,
+#hovercards-colddrinks,
+#hovercards-sweet {
+    left: 10%;
+}
+
+#hovercards-hotdrinks,
+#hovercards-savoury {
+    right: 10%;
+}
+
+.cards {
+    position: absolute;
+    translate: -50% -50%;
+    top: 50%;
+    left: 50%;
+    height: 100%;
+    width: 100%;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    cursor: pointer;
+}
+
+#card1 {
+    background-color: #24140C;
+    z-index: 3;
+    transition: transform 0.2s ease-in-out;
+}
+
+#card2 {
+    background-color: #482b1d;
+    z-index: 2;
+    transition: rotate 0.2s ease-in-out, translate 0.2s ease-in-out;
+}
+
+#card3 {
+    background-color: #654433;
+    z-index: 1;
+    transition: rotate 0.2s ease-in-out, translate 0.2s ease-in-out;
+}
+
+#card2.hoveredOver {
+    rotate: -15deg;
+    translate: -200px -175px
+}
+
+#card3.hoveredOver {
+    rotate: 15deg;
+    translate: -50px -175px
+}
+
+.cards h2 {
+    color: #b18383;
+    font-family: "WindSong", sans-serif;
+    font-size: 2rem;
+    font-weight: 300;
+}
+
+.cards img {
+    height: 180px;
+    width: 180px;
+    object-fit: cover;
+    align-self: flex-start;
+    margin-top: 30px;
+}
+
+.texts {
+    position: absolute;
+    height: 100%;
+    top: 0%;
+    width: 700px;
+    display: flex;
+    align-items: center;
+    color: #b18383;
+    flex-direction: column;
+}
+
+#text-coffee,
+#text-colddrinks,
+#text-sweet {
+    right: 9%;
+}
+
+#text-hotdrinks,
+#text-savoury {
+    left: 9%;
+}
+
+.texts h1 {
+    font-size: 2rem;
+    font-weight: 400;
+    font-family: "WindSong", sans-serif;
+    cursor: pointer;
+    width: fit-content;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+}
+
+.texts h1:hover {
+    filter: brightness(1.2);
+}
+
+.texts h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #937712;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s ease;
+}
+
+.texts h1:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+
+
+.texts p {
+    cursor: default;
+}
+
+#overframe {
+    display: flex;
+    background-color: #24140C;
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0vh;
+    left: 0;
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s linear, visibility 0.3s linear;
+    flex-direction: column;
+    overflow-y: scroll;
+    gap: 0px;
+    overflow-x: clip !important;
+}
+
+#overframe.openOverframe {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+#backButtonOverflow {
+    height: 2px;
+    width: 20px;
+    background-color: #937712;
+}
+
+#backButton {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    top: 80px;
+    left: 40px;
+    z-index: 20;
+    height: 40px;
+    width: 40px;
+}
+
+#coffeesMenu {
+    display: none;
+    flex-shrink: 0;
+    height: min-content;
+    width: 100%;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    margin-top: 100px;
+}
+
+#hotDrinksMenu {
+    display: none;
+    flex-shrink: 0;
+    height: min-content;
+    width: 100%;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    margin-top: 100px;
+}
+
+#coldDrinksMenu {
+    display: none;
+    flex-shrink: 0;
+    height: min-content;
+    width: 100%;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    margin-top: 100px;
+}
+
+#sweetMenu {
+    display: none;
+    flex-shrink: 0;
+    height: min-content;
+    width: 100%;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    margin-top: 100px;
+}
+
+#savouryMenu {
+    display: none;
+    flex-shrink: 0;
+    height: min-content;
+    width: 100%;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    margin-top: 100px;
+}
+
+.menuItemsImages {
+    width: 100%;
+    aspect-ratio: 1/1;
+}
+
+
+#bottomOfMenu {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background-color: #391d1d;
+    margin-top: 0px;
+    flex-shrink: 0;
+    display: flex;
+    gap: 10%;
+    padding-left: 4%;
+    padding-top: 1%;
+}
+
+#bottomOfMenu h3 {
+    color: #b18383;
+}
+
+#bottomOfMenu a {
+    width: fit-content;
+    color: #b18383;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#bottomOfMenu a:hover {
+    filter: brightness(0.8);
+}
+
+#bottomOfMenu a::after {
+    color: #b18383;
+    text-decoration: none;
+}
+
+#bottomOfMenu p {
+    position: absolute;
+    font-size: 0.7rem;
+    bottom: 10px;
+    left: 50px;
+    color: #b18383;
+    pointer-events: none;
+    user-select: none;
+}
+
+#div1,
+#div2 {
+    display: flex;
+    justify-content: start;
+    flex-direction: column;
+}
+
+.menuItemsHeadings {
+    margin-left: 20px;
+    color: #B18383;
+    font-size: 1.3rem;
+    font-family: "WindSong", sans-serif;
+    text-decoration: solid underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+}
+
+.menuItemsTexts {
+    margin-left: 20px;
+    color: #B18383;
+    font-size: 0.8rem;
+    font-family: sans-serif;
+}
+
+.menuItemsCosts {
+    margin-left: 20px;
+    color: #B18383;
+    font-size: 0.8rem;
+    font-family: sans-serif;
+    font-weight: bold;
+}
+
+#menuPage {
+    display: grid;
+    grid-template-rows: 1fr 1fr 0.5fr !important;
+    grid-template-columns: 1fr !important;
+    row-gap: 50px;
+    justify-items: center;
+}
+
+#menuPage #bottom {
+    position: relative !important;
+    grid-row: 3 !important;
+    margin-top: -200px;
+}
+
+.cart-button {
+    background-color: transparent;
+    height: 20px;
+    width: 50px;
+    padding: 0;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    position: absolute;
+    right: 10%;
+    gap: 0%;
+    bottom: 5%;
+}
+
+.cart-button #amount-input {
+    height: 100%;
+    width: 33%;
+    padding-left: 5%;
+    box-sizing: border-box;
+    outline: 0px;
+    border: 0px;
+    font-size: 0.7rem;
+    background-color: #B18383;
+}
+
+.cart-button #amount-input:focus {
+    outline: 0px;
+}
+
+.cart-button button {
+    height: 100%;
+    width: 33%;
+    padding: 0%;
+    box-sizing: border-box;
+    outline: 0px;
+    border: 0px;
+    background-color: #8d6262;
+    transition: filter 0.05s linear;
+}
+
+.options {
+    position: relative;
+}
+
+.storageDiv {
+    height: 20vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: #B18383;
+}
+
+.storedImages {
+    height: 90%;
+    aspect-ratio: 1;
+}
+
+#order {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    grid-area: 1 / 1/ 2/ 2;
+    color: #B18383;
+    padding-left: 2%
+}
+
+#Total {
+    position: relative;
+    grid-area: 1 / 2 / 2 / 3;
+    height: 100%;
+    overflow-y: auto;
+    margin-right: 5%;
+    color: #B18383;
+    justify-content: space-between;
+}
+
+#myOrderPage {
+    display: grid;
+    gap: 0px;
+    height: max-content;
+    width: 100vw;
+    grid-column-gap: 0px;
+    grid-row-gap: 0px;
+    grid-template-columns: 6fr 4fr;
+}
+
+#orderPage #bottomOfMenu {
+    margin-top: 2%;
+}
+
+.TotalStorage {
+    display: flex;
+    align-items: center;
+    gap: 20%;
+}
+
+#clearCart {
+    position: absolute;
+    top: 0%;
+    right: 10%;
+    background-color: #B18383;
+    border: 0px;
+    outline: 0px;
+    height: 2em;
+    color: #170903;
+    border-radius: 8px;
+    transition: filter 0.05s linear;
+    z-index: 10000;
+}
+
+#order a {
+    color: #B18383;
+}
+
+.storedHeading {
+    font-size: 1.2rem;
+}
+
+#text {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#dietBody {
+    color: #B18383;
+}
+
+#text a {
+    font-weight: normal;
+    color: #B18383;
+}
+
+#text a:active {
+    filter: brightness(0.8) !important;
+    user-select: none;
+}
+
+#text h4 {
+    font-weight: normal;
+}
+
+#outer-wrapper {
+    padding-left: 2%;
+}
+
+#outer-wrapper p {
+    font-size: 0.8rem;
+}
+
+#tos {
+    padding-left: 2%;
+    color: #B18383;
+    user-select: none;
+}
+
+#p1 {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 5%;
+}
+
+#p5 {
+    margin-top: 5%;
+    font-size: 0.8rem;
+}
+
+@media screen and (max-width: 768px) {
+
+    body {
+        overflow-x: clip !important;
+    }
+
+    #top {
+        width: 102vw;
+    }
+
+    #menuCardHomePage {
+        width: 90%;
+        aspect-ratio: 1;
+        height: auto;
+    }
+
+    #drinksCardHomePage {
+        width: 90%;
+        aspect-ratio: 1;
+        height: auto;
+    }
+
+    #orderCardHomePage {
+        width: 90%;
+        aspect-ratio: 1;
+        height: auto;
+    }
+
+    #cafeAesthetic,
+    #drinksAesthetic,
+    #orderAesthetic {
+        width: 100%;
+        height: 40%;
+        top: 0%;
+        border-top-left-radius: 30px;
+        border-top-right-radius: 30px;
+        border-bottom-left-radius: 0px;
+        border-bottom-right-radius: 0px;
+    }
+
+    .text {
+        display: flex !important;
+        width: 90% !important;
+        left: 50% !important;
+        top: 65% !important;
+        font-size: 0.95rem;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .pageChangeButtons {
+        top: 90%;
+    }
+
+    #bottomOfMenu p {
+        left: 5%;
+    }
+
+    #bottomOfMenu {
+        padding-left: 6%;
+        gap: 0
+    }
+
+    #navBar {
+        transform: translate(-50%, -50%);
+        left: 20% !important;
+    }
+
+    #menuLinesContainer {
+        left: 10%;
+    }
+
+    #div1 {
+        width: 50%;
+    }
+}
