@@ -2,7 +2,7 @@
 const topMenu = document.querySelector("#top")
 const menuOpener = document.querySelector("#menuLinesContainer")
 const navBar = document.querySelector("#navBar")
-const coffeeList = ["Affogato", "Americano", "Black Coffee", "Cappucino", "Cold Brew", "Cortado", "Flat White", "Frappe", "Latte", "Macchiato", "Mocha", "NitroColdBrew"]
+const coffeeList = ["Affogato", "Americano", "Black Coffee", "Cappucino", "Cold Brew", "Cortado", "Flat White", "Frappe", "Latte", "Macchiato", "Mocha", "Nitro Cold Brew"]
 const coffeeInfoList = ["Hot espresso poured over cold vanilla gelato or ice cream", "Rich espresso shots diluted with hot or cold water", "Pure, freshly brewed coffee served straight without milk or sugar", "Bold espresso balanced with steamed milk and thick velvety foam", "Smooth, low-acid coffee steeped slowly in cold water overnight", "Equal parts rich espresso and warm, lightly steamed milk", "velvety microfoam poured over a rich double shot of espresso", "Chilled coffee blended with ice, milk, and sweetener until frothy", "Rich espresso blended with creamy steamed milk and light foam", "Bold espresso marked with a small dollop of steamed foam", "Rich espresso blended with chocolate syrup and velvety steamed milk", "Smooth cold brew infused with nitrogen for a velvety head"]
 const coffeePriceList = ["800rs", "550rs", "500rs", "690rs", "750rs", "620rs", "720rs", "1000rs", "720rs", "550rs", "850rs", "900rs"]
 
@@ -34,10 +34,12 @@ const sweet = document.getElementById("hovercards-sweet")
 const savoury = document.getElementById("hovercards-savoury")
 
 let openMenuTitle
-let cart = localStorage.getItem("items") ? localStorage.getItem("items").split(",") : [];
-let cartPrices = localStorage.getItem("itemPrices") ? localStorage.getItem("itemPrices").split(",").map(Number) : [];
-let cartImagesSrc = localStorage.getItem("images") ? localStorage.getItem("images").split(",") : [];
-let priceTotal = localStorage.getItem("prices") ? Number(localStorage.getItem("prices")) : 0;
+let cart = localStorage.getItem("items") ? localStorage.getItem("items").split(",") : []
+let cartPrices = localStorage.getItem("itemPrices") ? localStorage.getItem("itemPrices").split(",").map(Number) : []
+let cartImagesSrc = localStorage.getItem("images") ? localStorage.getItem("images").split(",") : []
+let priceTotal = localStorage.getItem("prices") ? Number(localStorage.getItem("prices")) : 0
+let isPortrait = window.matchMedia("(orientation: portrait)").matches
+let canHover = window.matchMedia('(hover: hover)').matches
 
 
 const headings = document.querySelectorAll("h1")
@@ -46,8 +48,12 @@ let changed = false
 
 const orderDiv = document.getElementById("order")
 const TotalDiv = document.getElementById("Total")
+const menuCategories = [coffees, hotdrinks, colddrinks, sweet, savoury]
+
+const bodyID = document.body.id
 //#endregion
 
+//#region helper functions
 menuOpener.addEventListener("click", () => {
     topMenu.classList.toggle("openMenu")
     navBar.classList.toggle("navBarOpen")
@@ -60,59 +66,18 @@ function darken(button) {
     button.style.filter = "brightness(0.8)"
     setTimeout(() => {
         button.style.filter = "brightness(1)"
-    }, 200);
-}
-
-function openMenu() {
-    window.location.href = "menu.html"
-}
-function openDrinks() {
-    window.location.href = "drinks.html"
-}
-function openOrderWebsite() {
-    window.location.href = "Cart.html"
-}
-
-if (coffees) {
-    createHoverEffect(coffees)
-}
-if (hotdrinks) {
-    createHoverEffect(hotdrinks)
-}
-if (colddrinks) {
-    createHoverEffect(colddrinks)
-}
-if (sweet) {
-    createHoverEffect(sweet)
-}
-if (savoury) {
-    createHoverEffect(savoury)
-}
-
-if (coffees) {
-    OpenOverframe(coffees)
-}
-if (hotdrinks) {
-    OpenOverframe(hotdrinks)
-}
-if (colddrinks) {
-    OpenOverframe(colddrinks)
-}
-if (sweet) {
-    OpenOverframe(sweet)
-}
-if (savoury) {
-    OpenOverframe(savoury)
+    }, 200)
 }
 
 function createHoverEffect(parentElement) {
     const cards = parentElement.querySelectorAll(".cards")
-    parentElement.addEventListener("mouseover", () => {
+    parentElement.addEventListener("mouseenter", () => {
         cards.forEach(card => {
+            console.log(parentElement)
             card.classList.add("hoveredOver")
         })
     })
-    parentElement.addEventListener("mouseout", () => {
+    parentElement.addEventListener("mouseleave", () => {
         cards.forEach(card => {
             card.classList.remove("hoveredOver")
         })
@@ -127,10 +92,158 @@ function goBack() {
     deleteOverframe()
 }
 
+if (canHover) {
+    menuCategories.forEach(category => {
+        if (category) createHoverEffect(category)
+    })
+}
+menuCategories.forEach(category => {
+    if (category) OpenOverframe(category)
+})
+
+
+
 headings.forEach((heading => {
     OpenOverframe(heading)
 }))
 
+function openMenu() {
+    window.location.href = "menu.html"
+}
+function openDrinks() {
+    window.location.href = "drinks.html"
+}
+function openOrderWebsite() {
+    window.location.href = "Cart.html"
+}
+
+function addToCart(itemName, price, imgSrc, inputBox) {
+    cart.push(itemName)
+    cartImagesSrc.push(imgSrc)
+    let numericPrice = Number(price.replace("rs", ""))
+    cartPrices.push(numericPrice)
+    priceTotal = priceTotal + numericPrice
+    inputBox.value = Number(inputBox.value) + 1
+    changed = true
+}
+
+function checkAmount(string) {
+    let index = 0
+    cart.forEach(item => {
+        if (item === string) {
+            index++
+        }
+    })
+    return index
+}
+
+function subtractFromCart(itemName, price, inputBox) {
+    if (Number(inputBox.value) > 0) {
+        const index = cart.indexOf(itemName)
+        cart.splice(index, 1)
+        cartImagesSrc.splice(index, 1)
+        let numericPrice = Number(price.replace("rs", ""))
+        cartPrices.splice(index, 1)
+        priceTotal = priceTotal - numericPrice
+        inputBox.value = Number(inputBox.value) - 1
+        changed = true
+    }
+}
+
+window.addEventListener("beforeunload", () => {
+    if (changed === true) {
+        if (cart.length > 0) {
+            localStorage.setItem("items", cart.join(","))
+            localStorage.setItem("itemPrices", cartPrices.join(","))
+            localStorage.setItem("prices", priceTotal)
+            localStorage.setItem("images", cartImagesSrc.join(","))
+        } else {
+            localStorage.removeItem("items")
+            localStorage.removeItem("itemPrices")
+            localStorage.removeItem("prices")
+            localStorage.removeItem("images")
+        }
+    }
+})
+
+function getGroupedCart() {
+    const rawItems = localStorage.getItem("items")
+    const rawPrices = localStorage.getItem("itemPrices")
+    const rawImages = localStorage.getItem("images")
+
+    if (!rawItems || !rawPrices) return null
+
+    const items = rawItems.split(",")
+    const prices = rawPrices.split(",")
+    const images = rawImages ? rawImages.split(",") : []
+
+    const grouped = {}
+    let totalPrice = 0
+
+    for (let i = 0; i < items.length; i++) {
+        const name = items[i]
+        const price = Number(prices[i])
+        totalPrice += price
+
+        if (!grouped[name]) {
+            grouped[name] = {
+                name,
+                price,
+                image: images[i] || "",
+                qty: 1
+            }
+        } else {
+            grouped[name].qty++
+        }
+    }
+
+    return {
+        items: Object.values(grouped),
+        totalPrice
+    }
+}
+function updateBottomLayout() {
+    const bottom = document.getElementById("bottomOfMenu")
+    if (!bottom) return
+
+    const isPortraitNow = window.matchMedia("(orientation: portrait)").matches
+    if (canHover || isPortraitNow) {
+        bottom.style.position = "absolute"
+        bottom.style.bottom = "0%"
+        bottom.style.marginTop = ""
+    } else {
+        bottom.style.position = "relative"
+        bottom.style.bottom = "auto"
+        bottom.style.marginTop = "5%"
+    }
+}
+
+function emptyCart() {
+    localStorage.clear()
+    window.location.reload()
+}
+
+if (bodyID == "dietBody" || bodyID == "orderPage") {
+    screen.orientation.addEventListener("change", () => {
+        window.scrollTo({
+            top: 0,
+            left: 0
+        })
+        const bottom = document.getElementById("bottomOfMenu")
+        isPortrait = window.matchMedia("(orientation: portrait)").matches
+        if (canHover || isPortrait) {
+            bottom.style.position = "absolute"
+            bottom.style.bottom = "0%"
+        } else {
+            bottom.style.position = "relative"
+            bottom.style.bottom = "auto"
+            bottom.style.marginTop = "5%"
+        }
+    })
+}
+//#endregion
+
+//#region overframe
 function OpenOverframe(Element) {
     const overframe = document.getElementById("overframe")
     Element.addEventListener("click", () => {
@@ -152,39 +265,21 @@ function createOverframe() {
     let array
     let array2
     let array3
-    if (openMenuTitle.replaceAll(' ', '').toLowerCase() === "coffees") {
-        option = document.getElementById("coffeesMenu")
-        folder = "coffees"
-        array = coffeeList
-        array2 = coffeeInfoList
-        array3 = coffeePriceList
-    } else if (openMenuTitle.replaceAll(' ', '').toLowerCase() === "hot  drinks") {
-        option = document.getElementById("hotDrinksMenu")
-        folder = "hotDrinks"
-        array = hotDrinksList
-        array2 = hotDrinksInfoList
-        array3 = hotDrinksPriceList
-    } else if (openMenuTitle.replaceAll(' ', '').toLowerCase() === "cold  drinks") {
-        option = document.getElementById("coldDrinksMenu")
-        folder = "coldDrinks"
-        array = coldDrinksList
-        array2 = coldDrinksInfoList
-        array3 = coldDrinksPriceList
+    const menus = {
+        coffees: [coffeeList, coffeeInfoList, coffeePriceList],
+        hotDrinks: [hotDrinksList, hotDrinksInfoList, hotDrinksPriceList],
+        coldDrinks: [coldDrinksList, coldDrinksInfoList, coldDrinksPriceList],
+        sweet: [sweetsList, sweetsInfoList, sweetsPriceList],
+        savoury: [savouryList, savouryInfoList, savouryPriceList]
     }
-    else if (openMenuTitle.replaceAll(' ', '').toLowerCase() === "sweet") {
-        option = document.getElementById("sweetMenu")
-        folder = "sweet"
-        array = sweetsList
-        array2 = sweetsInfoList
-        array3 = sweetsPriceList
+    const key = Object.keys(menus).find(k => k.toLowerCase() === openMenuTitle.replace(/\s+/g, '').toLowerCase())
+
+    if (key) {
+        option = document.getElementById(`${key}Menu`)
+        folder = key
+        [array, array2, array3] = menus[key]
     }
-    else if (openMenuTitle.replaceAll(' ', '').toLowerCase() === "savoury") {
-        option = document.getElementById("savouryMenu")
-        folder = "savoury"
-        array = savouryList
-        array2 = savouryInfoList
-        array3 = savouryPriceList
-    }
+
     option.style.display = "grid"
 
     let fragment = document.createDocumentFragment()
@@ -237,202 +332,105 @@ function createOverframe() {
     option.appendChild(fragment)
 }
 
-function addToCart(itemName, price, imgSrc, inputBox) {
-    cart.push(itemName)
-    cartImagesSrc.push(imgSrc)
-    let numericPrice = Number(price.replace("rs", ""))
-    cartPrices.push(numericPrice)
-    priceTotal = priceTotal + numericPrice
-    inputBox.value = Number(inputBox.value) + 1
-    changed = true
-}
-
-function checkAmount(string) {
-    let index = 0
-    cart.forEach(item => {
-        if (item === string) {
-            index++
-        }
-    })
-    return index
-}
-
-function subtractFromCart(itemName, price, inputBox) {
-    if (Number(inputBox.value) > 0) {
-        const index = cart.indexOf(itemName)
-        cart.splice(index, 1)
-        cartImagesSrc.splice(index, 1)
-        let numericPrice = Number(price.replace("rs", ""))
-        cartPrices.splice(index, 1)
-        priceTotal = priceTotal - numericPrice
-        inputBox.value = Number(inputBox.value) - 1
-        changed = true
-    }
-}
-
 function deleteOverframe() {
     let option
-    if (openMenuTitle.replaceAll(' ', '').toLowerCase() === "coffees") {
-        option = document.getElementById("coffeesMenu")
-        option.style.display = "none"
-    } else if (openMenuTitle.replaceAll(' ', '').toLowerCase() === "hot  drinks") {
-        option = document.getElementById("hotDrinksMenu")
-        option.style.display = "none"
-    } else if (openMenuTitle.replaceAll(' ', '').toLowerCase() === "cold  drinks") {
-        option = document.getElementById("coldDrinksMenu")
-        option.style.display = "none"
-    } else if (openMenuTitle.replaceAll(' ', '').toLowerCase() === "sweet") {
-        option = document.getElementById("sweetMenu")
-        option.style.display = "none"
-    } else if (openMenuTitle.replaceAll(' ', '').toLowerCase() === "savoury") {
-        option = document.getElementById("savouryMenu")
-        option.style.display = "none"
-    }
-
+    const id = openMenuTitle.trim().toLowerCase().replace(/\s+(.)/g, (_, c) => c.toUpperCase()) + "Menu"
+    option = document.getElementById(id)
+    option.style.display = "none"
     option.innerHTML = ""
 }
+//#endregion
 
-window.addEventListener("beforeunload", () => {
-    if (changed === true) {
-        if (cart.length > 0) {
-            localStorage.setItem("items", cart.join(","))
-            localStorage.setItem("itemPrices", cartPrices.join(","))
-            localStorage.setItem("prices", priceTotal)
-            localStorage.setItem("images", cartImagesSrc.join(","))
-        } else {
-            localStorage.removeItem("items")
-            localStorage.removeItem("itemPrices")
-            localStorage.removeItem("prices")
-            localStorage.removeItem("images")
-        }
-    }
-});
+//#region cart
 
 function CreateStoredMenu() {
-    const rawItems = localStorage.getItem("items")
-    const rawPrices = localStorage.getItem("itemPrices")
-    const rawImages = localStorage.getItem("images")
-    const Fragment2 = document.createDocumentFragment()
-    if (rawItems && rawPrices && rawImages) {
-        let cart = rawItems.split(",")
-        let cartPrices = rawPrices.split(",")
-        let cartImages = rawImages.split(",")
-        let qty = []
-        let newCart = []
-        let newPrices = []
-        let newImages = []
-        for (let i = 0; i < cart.length; i++) {
-            const item = cart[i]
-            const index = newCart.indexOf(item)
-            if (index === -1) {
-                newCart.push(item)
-                qty.push(1)
-                newPrices.push(cartPrices[i])
-                newImages.push(cartImages[i])
-            } else {
-                qty[index]++
-            }
-        }
-        let newButton = document.createElement("button")
-        newButton.id = "clearCart"
-        newButton.addEventListener("click", () => {
-            darken(newButton)
+    const cartData = getGroupedCart()
+    const fragment = document.createDocumentFragment()
+
+    if (cartData) {
+        const clearBtn = document.createElement("button")
+        clearBtn.id = "clearCart"
+        clearBtn.textContent = "Clear Cart"
+        clearBtn.addEventListener("click", () => {
+            darken(clearBtn)
             emptyCart()
         })
-        newButton.textContent = "Clear Cart"
-        for (let i = 0; i < newCart.length; i++) {
+
+        cartData.items.forEach(item => {
             const newDiv = document.createElement("div")
             newDiv.className = "storageDiv"
+
             const newImg = document.createElement("img")
-            newImg.src = newImages[i]
+            newImg.src = item.image
             newImg.className = "storedImages"
+
             const newHeading = document.createElement("a")
-            newHeading.textContent = newCart[i]
+            newHeading.textContent = item.name
             newHeading.className = "storedHeading"
-            let ahref
-            if (sweetsList.includes(newCart[i]) || savouryList.includes(newCart[i])) {
-                ahref = "menu.html"
-            } else {
-                ahref = "drinks.html"
-            }
-            newHeading.href = ahref
+            const isFood = sweetsList.includes(item.name) || savouryList.includes(item.name)
+            newHeading.href = isFood ? "menu.html" : "drinks.html"
+
             const newPriceTag = document.createElement("p")
-            newPriceTag.textContent = String(newPrices[i] * qty[i]) + "rs"
+            newPriceTag.textContent = `${item.price * item.qty}rs`
             newPriceTag.className = "storedPrices"
+
             const newQtyTag = document.createElement("p")
-            newQtyTag.textContent = "Quantity: " + qty[i]
+            newQtyTag.textContent = `Quantity: ${item.qty}`
             newQtyTag.className = "StoredQty"
-            newDiv.appendChild(newImg)
-            newDiv.appendChild(newHeading)
-            newDiv.appendChild(newPriceTag)
-            newDiv.appendChild(newQtyTag)
-            Fragment2.appendChild(newDiv)
-        }
-        Fragment2.appendChild(newButton)
+
+            newDiv.append(newImg, newHeading, newPriceTag, newQtyTag)
+            fragment.appendChild(newDiv)
+        })
+
+        TotalDiv.appendChild(clearBtn)
     } else {
-        let newh3 = document.createElement("h3")
+        updateBottomLayout()
+
+        const newh3 = document.createElement("h3")
         newh3.innerHTML = "Nothing to Order yet!<br>Try browsing one of these:"
-        let newA1 = document.createElement("a")
-        let newA2 = document.createElement("a")
+
+        const newA1 = document.createElement("a")
         newA1.textContent = "Drinks Page"
-        newA2.textContent = "Food Page"
         newA1.href = "drinks.html"
+
+        const newA2 = document.createElement("a")
+        newA2.textContent = "Food Page"
         newA2.href = "menu.html"
-        Fragment2.appendChild(newh3)
-        Fragment2.appendChild(newA1)
-        Fragment2.appendChild(newA2)
+
+        fragment.append(newh3, newA1, newA2)
+        screen.orientation.addEventListener("change", updateBottomLayout)
     }
-    orderDiv.appendChild(Fragment2)
+
+    orderDiv.appendChild(fragment)
 }
 
 function Appear() {
-    const rawItems = localStorage.getItem("items")
-    const rawPrices = localStorage.getItem("itemPrices")
-    const Fragment = document.createDocumentFragment()
-    if (rawItems && rawPrices) {
-        let cart = rawItems.split(",")
-        let cartPrices = rawPrices.split(",")
-        let qty = []
-        let newCart = []
-        let newPrices = []
-        for (let i = 0; i < cart.length; i++) {
-            const item = cart[i]
-            const index = newCart.indexOf(item)
-            if (index === -1) {
-                newCart.push(item)
-                qty.push(1)
-                newPrices.push(cartPrices[i])
-            } else {
-                qty[index]++
-            }
-        }
-        const totalHeading = document.createElement("h2")
-        totalHeading.textContent = "Total Order:"
-        Fragment.appendChild(totalHeading)
-        for (let i = 0; i < newCart.length; i++) {
-            let div = document.createElement("div")
-            div.className = "TotalStorage"
-            let heading = document.createElement("h3")
-            heading.textContent = newCart[i] + " : " + qty[i]
-            let priceTag = document.createElement("p")
-            priceTag.textContent = newPrices[i] * qty[i] + "rs"
-            div.appendChild(heading)
-            div.appendChild(priceTag)
-            Fragment.appendChild(div)
-        }
-        const newHeading = document.createElement("h2")
-        let TotalPrice = 0
-        rawPrices.split(",").forEach(price => {
-            TotalPrice = TotalPrice + Number(price)
-        })
-        newHeading.textContent = "Total: " + TotalPrice + "rs"
-        TotalDiv.appendChild(Fragment)
-        TotalDiv.appendChild(newHeading)
-    }
+    const cartData = getGroupedCart()
+    if (!cartData) return
 
-}
+    const fragment = document.createDocumentFragment()
 
-function emptyCart() {
-    localStorage.clear()
-    window.location.reload()
+    const totalHeading = document.createElement("h2")
+    totalHeading.textContent = "Total Order:"
+    fragment.appendChild(totalHeading)
+
+    cartData.items.forEach(item => {
+        const div = document.createElement("div")
+        div.className = "TotalStorage"
+
+        const heading = document.createElement("h3")
+        heading.textContent = `${item.name} : ${item.qty}`
+
+        const priceTag = document.createElement("p")
+        priceTag.textContent = `${item.price * item.qty}rs`
+
+        div.append(heading, priceTag)
+        fragment.appendChild(div)
+    })
+
+    const grandTotalHeading = document.createElement("h2")
+    grandTotalHeading.textContent = `Total: ${cartData.totalPrice}rs`
+
+    TotalDiv.append(fragment, grandTotalHeading)
 }
+//#endregion
