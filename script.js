@@ -2,10 +2,10 @@
 const topMenu = document.querySelector("#top")
 const menuOpener = document.querySelector("#menuLinesContainer")
 const navBar = document.querySelector("#navBar")
-const coffeeList = ["Affogato", "Americano", "Black Coffee", "Cappucino", "Cold Brew", "Cortado", "Flat White", "Frappe", "Latte", "Macchiato", "Mocha", "Nitro Cold Brew"]
-const coffeeInfoList = ["Hot espresso poured over cold vanilla gelato or ice cream", "Rich espresso shots diluted with hot or cold water", "Pure, freshly brewed coffee served straight without milk or sugar", "Bold espresso balanced with steamed milk and thick velvety foam", "Smooth, low-acid coffee steeped slowly in cold water overnight", "Equal parts rich espresso and warm, lightly steamed milk", "velvety microfoam poured over a rich double shot of espresso", "Chilled coffee blended with ice, milk, and sweetener until frothy", "Rich espresso blended with creamy steamed milk and light foam", "Bold espresso marked with a small dollop of steamed foam", "Rich espresso blended with chocolate syrup and velvety steamed milk", "Smooth cold brew infused with nitrogen for a velvety head"]
-const coffeePriceList = ["800rs", "550rs", "500rs", "690rs", "750rs", "620rs", "720rs", "1000rs", "720rs", "550rs", "850rs", "900rs"]
 
+const coffeesList = ["Affogato", "Americano", "Black Coffee", "Cappucino", "Cold Brew", "Cortado", "Flat White", "Frappe", "Latte", "Macchiato", "Mocha", "Nitro Cold Brew"]
+const coffeesInfoList = ["Hot espresso poured over cold vanilla gelato or ice cream", "Rich espresso shots diluted with hot or cold water", "Pure, freshly brewed coffee served straight without milk or sugar", "Bold espresso balanced with steamed milk and thick velvety foam", "Smooth, low-acid coffee steeped slowly in cold water overnight", "Equal parts rich espresso and warm, lightly steamed milk", "velvety microfoam poured over a rich double shot of espresso", "Chilled coffee blended with ice, milk, and sweetener until frothy", "Rich espresso blended with creamy steamed milk and light foam", "Bold espresso marked with a small dollop of steamed foam", "Rich espresso blended with chocolate syrup and velvety steamed milk", "Smooth cold brew infused with nitrogen for a velvety head"]
+const coffeesPriceList = ["800rs", "550rs", "500rs", "690rs", "750rs", "620rs", "720rs", "1000rs", "720rs", "550rs", "850rs", "900rs"]
 
 const hotDrinksList = ["Chamomile Tea", "Cioccolata Calda", "Golden Milk", "Herbal Tea", "Hibiscus Tea", "Hot Chocolate", "Lemon Tea", "Matcha", "Rooibos", "Spiced Hot Chocolate", "Tea", "White Hot Chocolate"]
 const hotDrinksInfoList = ["Soothing floral herbal infusion brewed from dried daisy-like chamomile flowers", "Rich, thick Italian hot chocolate made with melted dark chocolate", "Warm, comforting spiced turmeric milk drink with ginger and cinnamon", "Caffeine-free aromatic infusion steeped from dried herbs, flowers, or fruits", "Tart, ruby-red floral infusion brewed from dried crimson hibiscus petals", "Classic creamy warm beverage made with melted chocolate or cocoa", "Bright, refreshing brewed tea infused with zesty fresh lemon juice", "Vibrant green Japanese tea powder whisked into smooth, frothy water", "Naturally sweet, caffeine-free South African red bush herbal tea infusion", "Rich creamy hot chocolate infused with warming cinnamon and spices", "Aromatic, comforting caffeinated beverage brewed from steeped Camellia sinensis leaves", "Sweet, velvety warm drink crafted from melted creamy white chocolate"]
@@ -17,14 +17,32 @@ const coldDrinksInfoList = ["Smooth, nutty dairy-free beverage crafted from blen
 const coldDrinksPriceList = ["700rs", "800rs", "650rs", "620rs", "680rs", "580rs", "600rs", "150rs", "300rs", "750rs", "150rs", "750rs"]
 
 
-const sweetsList = ["Brownie", "Tiramisu", "Cheesecake", "Cinnamon Roll", "Carrot Cake", "Cupcake", "Lemon Tart", "Chocolate Cake", "Icecream Sandwich", "Baklava", "Doughnuts", "Cookies"]
-const sweetsInfoList = ["A dense, fudgy square of baked chocolate", " A layered Italian dessert made of espresso-soaked ladyfingers and mascarpone cream, dusted with cocoa", " A rich, creamy slice with a crisp biscuit crust", "A soft, warm yeast roll swirled with cinnamon and sugar, finished with a sweet glaze or cream cheese icing", "A moist, spiced cake packed with grated carrots and topped with tangy cream cheese frosting", "single-serving cakes baked in paper liners and topped with a tall swirl of sweet buttercream or cream cheese frosting", "A bright, tangy citrus curd baked into a buttery shortbread crust", "A classic, decadent layer cake made for rich cocoa flavor", "A generous scoop of creamy ice cream pressed between two soft, chewy cookies or wafers", " Flaky layers of crisp filo pastry filled with chopped nuts and sweetened with honey or syrup", "Soft, fried or baked rings of sweet dough finished with a shiny sugar glaze, rich chocolate icing, or colorful sprinkles", "Freshly baked chewy cookies or crunchy, twice-baked Italian almond biscotti"]
-const sweetsPriceList = ["500rs", "900rs", "1100rs", "500rs", "850rs", "250rs", "250rs", "800rs", "300rs", "750rs", "400rs", "400rs"]
+const sweetList = ["Brownie", "Tiramisu", "Cheesecake", "Cinnamon Roll", "Carrot Cake", "Cupcake", "Lemon Tart", "Chocolate Cake", "Icecream Sandwich", "Baklava", "Doughnuts", "Cookies"]
+const sweetInfoList = ["A dense, fudgy square of baked chocolate", " A layered Italian dessert made of espresso-soaked ladyfingers and mascarpone cream, dusted with cocoa", " A rich, creamy slice with a crisp biscuit crust", "A soft, warm yeast roll swirled with cinnamon and sugar, finished with a sweet glaze or cream cheese icing", "A moist, spiced cake packed with grated carrots and topped with tangy cream cheese frosting", "single-serving cakes baked in paper liners and topped with a tall swirl of sweet buttercream or cream cheese frosting", "A bright, tangy citrus curd baked into a buttery shortbread crust", "A classic, decadent layer cake made for rich cocoa flavor", "A generous scoop of creamy ice cream pressed between two soft, chewy cookies or wafers", " Flaky layers of crisp filo pastry filled with chopped nuts and sweetened with honey or syrup", "Soft, fried or baked rings of sweet dough finished with a shiny sugar glaze, rich chocolate icing, or colorful sprinkles", "Freshly baked chewy cookies or crunchy, twice-baked Italian almond biscotti"]
+const sweetPriceList = ["500rs", "900rs", "1100rs", "500rs", "850rs", "250rs", "250rs", "800rs", "300rs", "750rs", "400rs", "400rs"]
 
 
 const savouryList = ["Croissant Sandwich", "Avocado Toast", "Quiche", "Panini", "Soup", "Fries", "Cream Cheese Bagel", "Breakfast Burrito", "Chicken Salad Sandwich", "Bruschetta", "Pizza", "Burger"]
 const savouryInfoList = ["A flaky, buttery pastry sliced open and filled with savory ingredients", "Thick-cut toasted sourdough bread topped with mashed avocado, sea salt, chili flakes, and a poached egg", "A baked savory tart featuring a crisp pastry crust filled with seasoned egg custard, cheese, and vegetables or meat", " A pressed, grilled sandwich made with crusty bread, melted cheese, and fillings like roasted chicken, pesto, or sun-dried tomatoes", "A warm, comforting bowl of house-made soup", "Golden, crispy strips of fried potato seasoned with sea salt", "A chewy, toasted bagel spread generously with plain or herb-infused cream cheese", "A warm flour tortilla rolled up with scrambled eggs, seasoned potatoes, cheese, and salsa", " Tender shredded chicken mixed with creamy mayonnaise, celery, and herbs, served on soft bread or a croissant", "Grilled slices of rustic bread rubbed with garlic and topped with diced ripe tomatoes, fresh basil, and olive oil", "A baked flatbread crust topped with tangy tomato sauce, melted mozzarella cheese, and classic toppings like pepperoni, mushrooms, or fresh basil", "Sweet, tangy pink lemonade infused with freshly muddled ripe strawberries"]
 const savouryPriceList = ["1000rs", "1000rs", "350rs", "300rs", "500rs", "200rs", "550rs", "800rs", "450rs", "600rs", "350rs", "800rs"]
+
+const allArrays = {
+    coffeesList,
+    coffeesInfoList,
+    coffeesPriceList,
+    hotDrinksList,
+    hotDrinksInfoList,
+    hotDrinksPriceList,
+    coldDrinksList,
+    coldDrinksInfoList,
+    coldDrinksPriceList,
+    sweetList,
+    sweetInfoList,
+    sweetPriceList,
+    savouryList,
+    savouryInfoList,
+    savouryPriceList
+}
 
 const coffees = document.getElementById("hovercards-coffee")
 const hotdrinks = document.getElementById("hovercards-hotdrinks")
@@ -260,25 +278,25 @@ function createOverframe() {
         top: 0,
         left: 0
     })
-    let option
-    let folder
-    let array
-    let array2
-    let array3
-    const menus = {
-        coffees: [coffeeList, coffeeInfoList, coffeePriceList],
-        hotDrinks: [hotDrinksList, hotDrinksInfoList, hotDrinksPriceList],
-        coldDrinks: [coldDrinksList, coldDrinksInfoList, coldDrinksPriceList],
-        sweet: [sweetsList, sweetsInfoList, sweetsPriceList],
-        savoury: [savouryList, savouryInfoList, savouryPriceList]
+    console.log(openMenuTitle.replaceAll(' ', '').toLowerCase())
+    if (openMenuTitle.replaceAll(' ', '').toLowerCase() === "coffees") {
+        folder = "coffees"
+    } else if (openMenuTitle.replaceAll(' ', '').toLowerCase() === "hot  drinks") {
+        folder = "hotDrinks"
+    } else if (openMenuTitle.replaceAll(' ', '').toLowerCase() === "cold  drinks") {
+        folder = "coldDrinks"
     }
-    const key = Object.keys(menus).find(k => k.toLowerCase() === openMenuTitle.replace(/\s+/g, '').toLowerCase())
+    else if (openMenuTitle.replaceAll(' ', '').toLowerCase() === "sweet") {
+        folder = "sweet"
+    }
+    else if (openMenuTitle.replaceAll(' ', '').toLowerCase() === "savoury") {
+        folder = "savoury"
+    }
 
-    if (key) {
-        option = document.getElementById(`${key}Menu`)
-        folder = key
-        [array, array2, array3] = menus[key]
-    }
+    option = document.getElementById(folder + "Menu")
+    const array = allArrays[`${folder}List`];
+    const array2 = allArrays[`${folder}InfoList`];
+    const array3 = allArrays[`${folder}PriceList`];
 
     option.style.display = "grid"
 
